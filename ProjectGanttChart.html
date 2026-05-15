@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gantt Chart - Custom PC Portal</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            background-color: #f0f2f5;
+            display: flex;
+            justify-content: center;
+            padding: 30px;
+            color: #333;
+        }
+        .container {
+            width: 1000px;
+            background: white;
+            padding: 20px 30px 30px 30px;
+            border-radius: 8px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+        }
+        .header-box {
+            background-color: #0c1e3e;
+            color: white;
+            text-align: center;
+            padding: 15px;
+            border-radius: 10px;
+            margin-bottom: 5px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+        .header-box h1 {
+            margin: 0;
+            font-size: 32px;
+            font-weight: 800;
+            letter-spacing: 1px;
+        }
+        .header-box span {
+            color: #ffde59;
+        }
+        .subtitle {
+            text-align: center;
+            font-size: 16px;
+            color: #2c3e50;
+            margin-bottom: 15px;
+            font-weight: 600;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            table-layout: fixed;
+            border: 1px solid #ccc;
+        }
+        th, td {
+            border: 1px solid #ddd;
+            height: 40px;
+        }
+        th {
+            background-color: #0c1e3e;
+            color: white;
+            font-weight: 700;
+            padding: 10px 0;
+            font-size: 14px;
+            letter-spacing: 0.5px;
+        }
+        col.task { width: 28%; }
+        col.day { width: 12%; }
+        
+        td.task-col {
+            padding: 0 15px;
+            font-weight: 600;
+            font-size: 13px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            height: 40px;
+            border-right: 1px solid #ccc;
+        }
+        td.day-col {
+            position: relative;
+            padding: 0;
+        }
+        .bar {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            height: 24px;
+            border-radius: 4px;
+            z-index: 10;
+        }
+        .span-1 { width: calc(100% - 16px); left: 8px; }
+        .span-2 { width: calc(200% - 16px); left: 8px; }
+
+        /* Row Background Colors */
+        .bg-1 { background-color: #e6f0fa; }
+        .bg-2 { background-color: #ebf5eb; }
+        .bg-3 { background-color: #fff8e8; }
+        .bg-4 { background-color: #f3ebf5; }
+        .bg-5 { background-color: #e8f8fa; }
+        .bg-6 { background-color: #faebeb; }
+        .bg-7 { background-color: #f7ede3; }
+        .bg-8 { background-color: #faebf0; }
+        .bg-9 { background-color: #e8f5e8; }
+        .bg-10 { background-color: #f2eefa; }
+        .bg-11 { background-color: #f5f0e6; }
+
+        /* Bar Colors */
+        .bar-1 { background-color: #1a73e8; }
+        .bar-2 { background-color: #4caf50; }
+        .bar-3 { background-color: #f39c12; }
+        .bar-4 { background-color: #673ab7; }
+        .bar-5 { background-color: #00bcd4; }
+        .bar-6 { background-color: #e53935; }
+        .bar-7 { background-color: #1976d2; }
+        .bar-8 { background-color: #e91e63; }
+        .bar-9 { background-color: #1b5e20; }
+        .bar-10 { background-color: #b9770e; }
+        .bar-11 { background-color: #0d2b56; }
+
+        .explanation {
+            background-color: #eef7ee;
+            border: 1px solid #b7d8b7;
+            padding: 15px 20px;
+            border-radius: 8px;
+            margin-top: 20px;
+            font-size: 14px;
+            color: #333;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+        }
+        .explanation strong {
+            color: #1b5e20;
+            font-size: 15px;
+            display: block;
+            margin-bottom: 5px;
+        }
+        .icon {
+            font-size: 18px;
+            width: 25px;
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header-box">
+            <h1>GANTT CHART &ndash; <span>PC PORTAL PROJECT</span></h1>
+        </div>
+        <div class="subtitle">
+            Project Timeline for Custom PC Selling Portal Development
+        </div>
+
+        <table>
+            <colgroup>
+                <col class="task">
+                <col class="day">
+                <col class="day">
+                <col class="day">
+                <col class="day">
+                <col class="day">
+                <col class="day">
+            </colgroup>
+            <thead>
+                <tr>
+                    <th>TASK / PHASE</th>
+                    <th>DAY 1</th>
+                    <th>DAY 2</th>
+                    <th>DAY 3</th>
+                    <th>DAY 4</th>
+                    <th>DAY 5</th>
+                    <th>DAY 6</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr class="bg-1">
+                    <td class="task-col"><span class="icon">📋</span> Requirement Analysis</td>
+                    <td class="day-col"><div class="bar bar-1 span-1"></div></td>
+                    <td class="day-col"></td>
+                    <td class="day-col"></td>
+                    <td class="day-col"></td>
+                    <td class="day-col"></td>
+                    <td class="day-col"></td>
+                </tr>
+                <tr class="bg-2">
+                    <td class="task-col"><span class="icon">🖥️</span> System Design (DFD, UI)</td>
+                    <td class="day-col"><div class="bar bar-2 span-2"></div></td>
+                    <td class="day-col"></td>
+                    <td class="day-col"></td>
+                    <td class="day-col"></td>
+                    <td class="day-col"></td>
+                    <td class="day-col"></td>
+                </tr>
+                <tr class="bg-3">
+                    <td class="task-col"><span class="icon">🗄️</span> Database Setup (MySQL)</td>
+                    <td class="day-col"></td>
+                    <td class="day-col"><div class="bar bar-3 span-1"></div></td>
+                    <td class="day-col"></td>
+                    <td class="day-col"></td>
+                    <td class="day-col"></td>
+                    <td class="day-col"></td>
+                </tr>
+                <tr class="bg-4">
+                    <td class="task-col"><span class="icon">🔐</span> Authentication Forms</td>
+                    <td class="day-col"></td>
+                    <td class="day-col"><div class="bar bar-4 span-2"></div></td>
+                    <td class="day-col"></td>
+                    <td class="day-col"></td>
+                    <td class="day-col"></td>
+                    <td class="day-col"></td>
+                </tr>
+                <tr class="bg-5">
+                    <td class="task-col"><span class="icon">🛠️</span> PC Builder Module</td>
+                    <td class="day-col"></td>
+                    <td class="day-col"></td>
+                    <td class="day-col"><div class="bar bar-5 span-1"></div></td>
+                    <td class="day-col"></td>
+                    <td class="day-col"></td>
+                    <td class="day-col"></td>
+                </tr>
+                <tr class="bg-6">
+                    <td class="task-col"><span class="icon">🛒</span> Purchase & Portal</td>
+                    <td class="day-col"></td>
+                    <td class="day-col"></td>
+                    <td class="day-col"><div class="bar bar-6 span-2"></div></td>
+                    <td class="day-col"></td>
+                    <td class="day-col"></td>
+                    <td class="day-col"></td>
+                </tr>
+                <tr class="bg-7">
+                    <td class="task-col"><span class="icon">📦</span> Components Inventory</td>
+                    <td class="day-col"></td>
+                    <td class="day-col"></td>
+                    <td class="day-col"></td>
+                    <td class="day-col"><div class="bar bar-7 span-1"></div></td>
+                    <td class="day-col"></td>
+                    <td class="day-col"></td>
+                </tr>
+                <tr class="bg-8">
+                    <td class="task-col"><span class="icon">⭐</span> Review System</td>
+                    <td class="day-col"></td>
+                    <td class="day-col"></td>
+                    <td class="day-col"></td>
+                    <td class="day-col"><div class="bar bar-8 span-1"></div></td>
+                    <td class="day-col"></td>
+                    <td class="day-col"></td>
+                </tr>
+                <tr class="bg-9">
+                    <td class="task-col"><span class="icon">🎨</span> UI "Peak Craziness" Overhaul</td>
+                    <td class="day-col"></td>
+                    <td class="day-col"></td>
+                    <td class="day-col"></td>
+                    <td class="day-col"></td>
+                    <td class="day-col"><div class="bar bar-9 span-1"></div></td>
+                    <td class="day-col"></td>
+                </tr>
+                <tr class="bg-10">
+                    <td class="task-col"><span class="icon">🐞</span> Testing & Debugging</td>
+                    <td class="day-col"></td>
+                    <td class="day-col"></td>
+                    <td class="day-col"></td>
+                    <td class="day-col"></td>
+                    <td class="day-col"><div class="bar bar-10 span-2"></div></td>
+                    <td class="day-col"></td>
+                </tr>
+                <tr class="bg-11">
+                    <td class="task-col"><span class="icon">📄</span> Documentation & Report</td>
+                    <td class="day-col"></td>
+                    <td class="day-col"></td>
+                    <td class="day-col"></td>
+                    <td class="day-col"></td>
+                    <td class="day-col"></td>
+                    <td class="day-col"><div class="bar bar-11 span-1"></div></td>
+                </tr>
+            </tbody>
+        </table>
+
+        <div class="explanation">
+            <strong>Explanation:</strong>
+            The project begins with requirement analysis and system design (DFD, DB Schema), followed by MySQL database setup. Then, all core modules including Authentication, PC Builder, and Inventory are developed step by step. After implementation, the system is enhanced with a modern UI overhaul, tested thoroughly, and finally documented in the SE Pink Book for submission.
+        </div>
+    </div>
+</body>
+</html>

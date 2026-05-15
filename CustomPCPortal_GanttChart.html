@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GANTT CHART - CUSTOM PC PORTAL</title>
+<link href="https://fonts.googleapis.com/css2?family=Segoe+UI:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+    body {
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        background-color: #f4f6f8;
+        padding: 40px;
+        color: #333;
+    }
+    .wrapper {
+        max-width: 1100px;
+        margin: 0 auto;
+        background: #fff;
+        border: 1px solid #ccc;
+        padding: 20px;
+        box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+    }
+    .header-box {
+        background-color: #1a2a40;
+        color: white;
+        text-align: center;
+        padding: 15px 0;
+        border-radius: 6px;
+        margin-bottom: 20px;
+    }
+    .header-box h1 {
+        margin: 0;
+        font-size: 30px;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+    }
+    .header-box h1 span {
+        color: #ffcc00;
+    }
+    .header-box p {
+        margin: 5px 0 0 0;
+        font-size: 15px;
+        font-weight: 400;
+        color: #ccc;
+    }
+    
+    .gantt-table {
+        width: 100%;
+        border-collapse: collapse;
+        border: 1px solid #bbb;
+    }
+    .gantt-table th, .gantt-table td {
+        border: 1px solid #ccc;
+        padding: 0;
+    }
+    .gantt-table th {
+        background-color: #1a2a40;
+        color: white;
+        padding: 12px;
+        font-size: 14px;
+        font-weight: 600;
+        text-align: center;
+        text-transform: uppercase;
+    }
+    .gantt-table th.task-head {
+        width: 30%;
+        text-align: left;
+        padding-left: 20px;
+    }
+    
+    .task-col {
+        padding: 12px 15px;
+        font-weight: 600;
+        font-size: 14px;
+        color: #111;
+        border-right: 1px solid #ccc !important;
+        vertical-align: middle;
+    }
+    .task-icon {
+        margin-right: 8px;
+        font-size: 18px;
+        display: inline-block;
+        width: 24px;
+        text-align: center;
+    }
+    
+    .timeline-cell-inner {
+        position: relative;
+        width: 100%;
+        height: 100%;
+        min-height: 48px;
+        background: #fff;
+    }
+    .grid-bg {
+        position: absolute;
+        top: 0; left: 0; right: 0; bottom: 0;
+        display: flex;
+        pointer-events: none;
+    }
+    .grid-bg div {
+        flex: 1;
+        border-right: 1px solid #f0f0f0;
+    }
+    .grid-bg div:nth-child(4n) {
+        border-right: 1px solid #ccc; /* Month dividers */
+    }
+    .grid-bg div:last-child {
+        border-right: none;
+    }
+    
+    .bar {
+        position: absolute;
+        top: 50%;
+        transform: translateY(-50%);
+        height: 20px;
+        border-radius: 4px;
+        z-index: 10;
+        box-shadow: 1px 1px 2px rgba(0,0,0,0.2);
+    }
+    
+    /* Explanation Box */
+    .explanation {
+        background-color: #eef7ee;
+        border: 1px solid #bcdabc;
+        border-radius: 8px;
+        padding: 15px 20px;
+        margin-top: 20px;
+        font-size: 14px;
+        color: #2b5e2b;
+        line-height: 1.5;
+    }
+    .explanation strong {
+        color: #1c451c;
+        display: block;
+        margin-bottom: 5px;
+        font-size: 15px;
+    }
+</style>
+</head>
+<body>
+<div class="wrapper">
+    <div class="header-box">
+        <h1>GANTT CHART – <span>CUSTOM PC PORTAL</span></h1>
+        <p>Project Timeline for Custom PC Selling Portal Development</p>
+    </div>
+
+    <table class="gantt-table">
+        <thead>
+            <tr>
+                <th class="task-head">TASK / PHASE</th>
+                <th width="17.5%">DECEMBER</th>
+                <th width="17.5%">JANUARY</th>
+                <th width="17.5%">FEBRUARY</th>
+                <th width="17.5%">MARCH</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr style="background-color: #e6f0fa;">
+                <td class="task-col"><span class="task-icon">📋</span> Requirement Analysis</td>
+                <td colspan="4">
+                    <div class="timeline-cell-inner">
+                        <div class="grid-bg"><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div></div>
+                        <div class="bar" style="background-color: #1363c6; left: 0%; width: 18.75%;"></div>
+                    </div>
+                </td>
+            </tr>
+            <tr style="background-color: #ebf5e6;">
+                <td class="task-col"><span class="task-icon">🗺️</span> System Design (ER, Modules)</td>
+                <td colspan="4">
+                    <div class="timeline-cell-inner">
+                        <div class="grid-bg"><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div></div>
+                        <div class="bar" style="background-color: #47a025; left: 6.25%; width: 31.25%;"></div>
+                    </div>
+                </td>
+            </tr>
+            <tr style="background-color: #fdf6e6;">
+                <td class="task-col"><span class="task-icon">🛢️</span> Database Setup (MySQL)</td>
+                <td colspan="4">
+                    <div class="timeline-cell-inner">
+                        <div class="grid-bg"><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div></div>
+                        <div class="bar" style="background-color: #f5a623; left: 25%; width: 18.75%;"></div>
+                    </div>
+                </td>
+            </tr>
+            <tr style="background-color: #f3eaf7;">
+                <td class="task-col"><span class="task-icon">🔐</span> Authentication Module</td>
+                <td colspan="4">
+                    <div class="timeline-cell-inner">
+                        <div class="grid-bg"><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div></div>
+                        <div class="bar" style="background-color: #7b439e; left: 31.25%; width: 18.75%;"></div>
+                    </div>
+                </td>
+            </tr>
+            <tr style="background-color: #e6f7f9;">
+                <td class="task-col"><span class="task-icon">👥</span> Buyer & Seller Dashboards</td>
+                <td colspan="4">
+                    <div class="timeline-cell-inner">
+                        <div class="grid-bg"><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div></div>
+                        <div class="bar" style="background-color: #2ab7ca; left: 37.5%; width: 25%;"></div>
+                    </div>
+                </td>
+            </tr>
+            <tr style="background-color: #faebe9;">
+                <td class="task-col"><span class="task-icon">🛒</span> PC Build & Inventory Module</td>
+                <td colspan="4">
+                    <div class="timeline-cell-inner">
+                        <div class="grid-bg"><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div></div>
+                        <div class="bar" style="background-color: #d33c2a; left: 50%; width: 25%;"></div>
+                    </div>
+                </td>
+            </tr>
+            <tr style="background-color: #e6eff5;">
+                <td class="task-col"><span class="task-icon">📊</span> Analytics Module</td>
+                <td colspan="4">
+                    <div class="timeline-cell-inner">
+                        <div class="grid-bg"><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div></div>
+                        <div class="bar" style="background-color: #185e9d; left: 62.5%; width: 18.75%;"></div>
+                    </div>
+                </td>
+            </tr>
+            <tr style="background-color: #fceef4;">
+                <td class="task-col"><span class="task-icon">⭐</span> Review System Module</td>
+                <td colspan="4">
+                    <div class="timeline-cell-inner">
+                        <div class="grid-bg"><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div></div>
+                        <div class="bar" style="background-color: #e85a97; left: 68.75%; width: 18.75%;"></div>
+                    </div>
+                </td>
+            </tr>
+            <tr style="background-color: #e6f0e8;">
+                <td class="task-col"><span class="task-icon">🎨</span> UI Design & Improvements</td>
+                <td colspan="4">
+                    <div class="timeline-cell-inner">
+                        <div class="grid-bg"><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div></div>
+                        <div class="bar" style="background-color: #1b7a2f; left: 75%; width: 18.75%;"></div>
+                    </div>
+                </td>
+            </tr>
+            <tr style="background-color: #f7f2e8;">
+                <td class="task-col"><span class="task-icon">🐛</span> Testing & Debugging</td>
+                <td colspan="4">
+                    <div class="timeline-cell-inner">
+                        <div class="grid-bg"><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div></div>
+                        <div class="bar" style="background-color: #b6822c; left: 75%; width: 25%;"></div>
+                    </div>
+                </td>
+            </tr>
+            <tr style="background-color: #e6ebf5;">
+                <td class="task-col"><span class="task-icon">📄</span> Documentation & Report</td>
+                <td colspan="4">
+                    <div class="timeline-cell-inner">
+                        <div class="grid-bg"><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div></div>
+                        <div class="bar" style="background-color: #1b3a6e; left: 87.5%; width: 12.5%;"></div>
+                    </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+
+    <div class="explanation">
+        <strong>Explanation:</strong>
+        The project begins with requirement analysis and system design in December, followed by database setup in early January. Each core application module (Authentication, Dashboards, PC Built & Inventory, Analytics, Reviews) is developed sequentially over the months, with extensive UI improvements scheduled for March. The project concludes in late March after thorough end-to-end testing, debugging, and final report documentation.
+    </div>
+</div>
+</body>
+</html>

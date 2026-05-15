@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Classical ER Diagram</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            background-color: #f4f4f9;
+            margin: 0;
+            padding: 20px;
+        }
+        .container {
+            background-color: white;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+            overflow: auto;
+        }
+        svg {
+            border: 1px solid #ccc;
+            background-color: #ffffff;
+            display: block;
+            margin: auto;
+        }
+        .entity {
+            fill: #e3f2fd;
+            stroke: #1e88e5;
+            stroke-width: 2;
+        }
+        .relation {
+            fill: #fff3e0;
+            stroke: #fb8c00;
+            stroke-width: 2;
+        }
+        .attr {
+            fill: #f3e5f5;
+            stroke: #8e24aa;
+            stroke-width: 2;
+        }
+        .line {
+            stroke: #333;
+            stroke-width: 2;
+        }
+        .text {
+            font-size: 14px;
+            fill: #333;
+            text-anchor: middle;
+            dominant-baseline: central;
+        }
+        .text-underline {
+            text-decoration: underline;
+            font-weight: bold;
+        }
+        .cardinality {
+            font-size: 16px;
+            font-weight: bold;
+            fill: #d32f2f;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h2 style="text-align:center; margin-bottom: 20px;">Custom PC Portal - Entity Relationship Diagram</h2>
+    <svg width="1200" height="750" xmlns="http://www.w3.org/2000/svg">
+        
+        <!-- =================== LINES (Drawn first so they stay behind shapes) =================== -->
+        
+        <!-- Entity to Attribute Connections -->
+        <!-- USER Attributes -->
+        <line x1="250" y1="100" x2="100" y2="50" class="line" />
+        <line x1="250" y1="100" x2="200" y2="35" class="line" />
+        <line x1="250" y1="100" x2="300" y2="35" class="line" />
+        <line x1="250" y1="100" x2="400" y2="50" class="line" />
+        
+        <!-- SELLER Attributes -->
+        <line x1="150" y1="350" x2="70" y2="280" class="line" />
+
+        <!-- BUYER Attributes -->
+        <line x1="350" y1="550" x2="250" y2="500" class="line" />
+
+        <!-- PC_BUILD Attributes -->
+        <line x1="600" y1="350" x2="500" y2="270" class="line" />
+        <line x1="600" y1="350" x2="600" y2="270" class="line" />
+        <line x1="600" y1="350" x2="700" y2="270" class="line" />
+        <line x1="600" y1="350" x2="510" y2="430" class="line" />
+        <line x1="600" y1="350" x2="600" y2="440" class="line" />
+        <line x1="600" y1="350" x2="690" y2="430" class="line" />
+
+        <!-- TRANSACTION Attributes -->
+        <line x1="850" y1="550" x2="980" y2="480" class="line" />
+        <line x1="850" y1="550" x2="1020" y2="550" class="line" />
+        <line x1="850" y1="550" x2="980" y2="630" class="line" />
+        <line x1="850" y1="550" x2="850" y2="640" class="line" />
+
+        <!-- Entity to Entity Hierarchy Lines (ISA Equivalent) -->
+        <line x1="250" y1="100" x2="250" y2="200" class="line" />
+        <line x1="150" y1="200" x2="350" y2="200" class="line" />
+        <line x1="150" y1="200" x2="150" y2="350" class="line" />
+        <line x1="350" y1="200" x2="350" y2="550" class="line" />
+
+        <!-- Relationship Link Lines -->
+        <!-- SELLER -> LISTS -> PC_BUILD -->
+        <line x1="150" y1="350" x2="375" y2="350" class="line" />
+        <line x1="375" y1="350" x2="600" y2="350" class="line" />
+        <!-- BUYER -> MAKES -> TRANSACTION -->
+        <line x1="350" y1="550" x2="600" y2="550" class="line" />
+        <line x1="600" y1="550" x2="850" y2="550" class="line" />
+        <!-- PC_BUILD -> INCLUDES -> TRANSACTION -->
+        <line x1="600" y1="350" x2="850" y2="350" class="line" />
+        <line x1="850" y1="350" x2="850" y2="550" class="line" />
+
+        <!-- =================== STRUCTURES & SHAPES =================== -->
+
+        <!-- Attributes : USER -->
+        <ellipse cx="100" cy="50" rx="45" ry="25" class="attr" />
+        <text x="100" y="50" class="text" font-weight="bold" text-decoration="underline">UserID</text>
+
+        <ellipse cx="200" cy="35" rx="45" ry="25" class="attr" />
+        <text x="200" y="35" class="text">Name</text>
+
+        <ellipse cx="300" cy="35" rx="45" ry="25" class="attr" />
+        <text x="300" y="35" class="text">Email</text>
+
+        <ellipse cx="400" cy="50" rx="45" ry="25" class="attr" />
+        <text x="400" y="50" class="text">Phone</text>
+
+        <!-- Attributes : SELLER -->
+        <ellipse cx="70" cy="280" rx="55" ry="25" class="attr" />
+        <text x="70" y="280" class="text" font-weight="bold" text-decoration="underline">SellerID</text>
+
+        <!-- Attributes : BUYER -->
+        <ellipse cx="250" cy="500" rx="55" ry="25" class="attr" />
+        <text x="250" y="500" class="text" font-weight="bold" text-decoration="underline">BuyerID</text>
+
+        <!-- Attributes : PC_BUILD -->
+        <ellipse cx="500" cy="270" rx="55" ry="25" class="attr" />
+        <text x="500" y="270" class="text" font-weight="bold" text-decoration="underline">BuildID</text>
+
+        <ellipse cx="600" cy="270" rx="45" ry="25" class="attr" />
+        <text x="600" y="270" class="text">CPU</text>
+
+        <ellipse cx="700" cy="270" rx="45" ry="25" class="attr" />
+        <text x="700" y="270" class="text">GPU</text>
+
+        <ellipse cx="510" cy="430" rx="45" ry="25" class="attr" />
+        <text x="510" y="430" class="text">Price</text>
+
+        <ellipse cx="600" cy="440" rx="45" ry="25" class="attr" />
+        <text x="600" y="440" class="text">RAM</text>
+
+        <ellipse cx="690" cy="430" rx="45" ry="25" class="attr" />
+        <text x="690" y="430" class="text">Storage</text>
+
+        <!-- Attributes : TRANSACTION -->
+        <ellipse cx="980" cy="480" rx="70" ry="25" class="attr" />
+        <text x="980" y="480" class="text" font-weight="bold" text-decoration="underline">TransactionID</text>
+
+        <ellipse cx="1020" cy="550" rx="75" ry="25" class="attr" />
+        <text x="1020" y="550" class="text">PurchaseMode</text>
+
+        <ellipse cx="980" cy="630" rx="65" ry="25" class="attr" />
+        <text x="980" y="630" class="text">TotalAmount</text>
+
+        <ellipse cx="850" cy="640" rx="45" ry="25" class="attr" />
+        <text x="850" y="640" class="text">Date</text>
+
+        <!-- Entities (Rectangles centered on logical coordinates) -->
+        <rect x="190" y="75" width="120" height="50" class="entity" />
+        <text x="250" y="100" class="text">USER</text>
+
+        <rect x="90" y="325" width="120" height="50" class="entity" />
+        <text x="150" y="350" class="text">SELLER</text>
+
+        <rect x="290" y="525" width="120" height="50" class="entity" />
+        <text x="350" y="550" class="text">BUYER</text>
+
+        <rect x="540" y="325" width="120" height="50" class="entity" />
+        <text x="600" y="350" class="text">PC_BUILD</text>
+
+        <rect x="790" y="525" width="120" height="50" class="entity" />
+        <text x="850" y="550" class="text">TRANSACTION</text>
+
+        <!-- Relationships (Diamonds centered on intersection lines) -->
+        <polygon points="375,320 425,350 375,380 325,350" class="relation" />
+        <text x="375" y="350" class="text">LISTS</text>
+
+        <polygon points="600,520 650,550 600,580 550,550" class="relation" />
+        <text x="600" y="550" class="text">MAKES</text>
+
+        <polygon points="850,320 900,350 850,380 800,350" class="relation" />
+        <text x="850" y="350" class="text">INCLUDES</text>
+
+        <!-- Cardinality Labels -->
+        <text x="235" y="335" class="cardinality">1</text>
+        <text x="515" y="335" class="cardinality">N</text>
+
+        <text x="435" y="535" class="cardinality">1</text>
+        <text x="765" y="535" class="cardinality">N</text>
+
+        <text x="730" y="335" class="cardinality">1</text>
+        <text x="865" y="450" class="cardinality">N</text>
+        
+    </svg>
+</div>
+
+</body>
+</html>
